@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Be My Valentine 💖</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 40px 30px;
+      border-radius: 20px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+      width: 90%;
+      max-width: 400px;
+      position: relative;
+    }
+
+    h1 {
+      color: #ff4d6d;
+      margin-bottom: 30px;
+      font-size: 26px;
+    }
+
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      height: 60px;
+    }
+
+    button {
+      padding: 12px 26px;
+      border: none;
+      border-radius: 30px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    #yesBtn {
+      background: #ff4d6d;
+      color: white;
+    }
+
+    #yesBtn:hover {
+      transform: scale(1.1);
+    }
+
+    #noBtn {
+      background: #ffd6e0;
+      color: #ff4d6d;
+      position: relative;
+    }
+
+    .celebration {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .celebration h1 {
+      font-size: 32px;
+      color: #ff4d6d;
+      animation: pop 0.6s ease-in-out infinite alternate;
+    }
+
+    .love-text {
+      font-size: 22px;
+      color: #ff6b81;
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
+    .cat {
+      position: absolute;
+      font-size: 40px;
+      animation: catBounce 3s ease-in-out infinite;
+    }
+
+    @keyframes catBounce {
+      0% { transform: translateY(0); }
+      50% { transform: translateY(-30px); }
+      100% { transform: translateY(0); }
+    }
+
+    .hearts {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+
+    .heart {
+      position: absolute;
+      font-size: 24px;
+      animation: float 4s linear infinite;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh) scale(1);
+        opacity: 1;
+      }
+      to {
+        transform: translateY(-10vh) scale(1.5);
+        opacity: 0;
+      }
+    }
+
+    @keyframes pop {
+      from {
+        transform: scale(1);
+      }
+      to {
+        transform: scale(1.15);
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="card">
+    <div id="question">
+      <h1>Will you be my Valentine? 💘</h1>
+      <div class="buttons">
+        <button id="yesBtn">Yes 💖</button>
+        <button id="noBtn">No 😢</button>
+      </div>
+    </div>
+
+    <div class="celebration" id="celebration">
+      <h1>WOOOOHOOOOOO 🥳💖</h1>
+      <p class="love-text">I LOVE YOU ❤️🐾</p>
+      <div class="cats" id="cats"></div>
+    </div>
+  </div>
+
+  <div class="hearts" id="hearts"></div>
+
+  <script>
+    const noBtn = document.getElementById('noBtn');
+    const yesBtn = document.getElementById('yesBtn');
+    const question = document.getElementById('question');
+    const celebration = document.getElementById('celebration');
+    const heartsContainer = document.getElementById('hearts');
+
+    // Ensure No button starts in normal flow
+    noBtn.style.position = 'relative';
+
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', moveNoButton);
+
+    function moveNoButton() {
+      const container = document.querySelector('.buttons');
+      const containerRect = container.getBoundingClientRect();
+      const yesRect = yesBtn.getBoundingClientRect();
+
+      let tries = 0;
+      let safe = false;
+
+      while (!safe && tries < 50) {
+        tries++;
+
+        const x = Math.random() * (container.clientWidth - noBtn.offsetWidth);
+        const y = Math.random() * (container.clientHeight - noBtn.offsetHeight);
+
+        noBtn.style.position = 'absolute';
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+
+        const noRect = noBtn.getBoundingClientRect();
+
+        const overlap = !(
+          noRect.right < yesRect.left ||
+          noRect.left > yesRect.right ||
+          noRect.bottom < yesRect.top ||
+          noRect.top > yesRect.bottom
+        );
+
+        if (!overlap) safe = true;
+      }
+    }
+
+    yesBtn.addEventListener('click', () => {
+      question.style.display = 'none';
+      celebration.style.display = 'flex';
+      startHearts();
+      startCats();
+    });
+
+    function startHearts() {
+      setInterval(() => {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerText = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = 2 + Math.random() * 3 + 's';
+        heartsContainer.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+      }, 300);
+    }
+
+    function startCats() {
+      const cats = ['🐱','😺','😻','🐾'];
+      setInterval(() => {
+        const cat = document.createElement('div');
+        cat.classList.add('cat');
+        cat.innerText = cats[Math.floor(Math.random() * cats.length)];
+        cat.style.left = Math.random() * 90 + 'vw';
+        cat.style.bottom = '0px';
+        document.body.appendChild(cat);
+        setTimeout(() => cat.remove(), 6000);
+      }, 800);
+    }
+  </script>
+</body>
+</html>
